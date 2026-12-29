@@ -280,6 +280,10 @@
 
     var data = payload();
     syncHidden(data);
+    // Keep the confirmation page reachable while the domain switches to HTTPS.
+    if (form.elements._next && window.location.hostname === "clearlifequotes.com") {
+      form.elements._next.value = window.location.origin + "/thanks.html";
+    }
     form.elements.phone.value = data.phone;
     if (form.elements["bot-field"].value) {
       form.elements._honey.value = form.elements["bot-field"].value;
